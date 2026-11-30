@@ -29,7 +29,7 @@ async function probe(url) {
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       res.body?.cancel();
-      if (res.ok) return { status: "ok", code: res.status };
+      if (res.ok) return { status: "ok" };
       if (method === "HEAD" && res.status !== 404 && res.status !== 410) continue; // many sites reject HEAD
       if ([401, 403, 429, 503, 999].includes(res.status)) return { status: "blocked", code: res.status };
       if (res.status >= 500) return { status: "blocked", code: res.status };
